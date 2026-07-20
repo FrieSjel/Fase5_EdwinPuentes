@@ -1,0 +1,73 @@
+# Problema 4: Videoteca digital - Titulos populares y recientes
+# Edwin Fabian Puentes Vargas
+# CC 1032448751
+# Modulo: contar titulos que cumplen los criterios de
+# calificacion minima y anio de lanzamiento minimo
+def contar_titulos_populares_recientes(matriz, umbral_calificacion, anio_limite):
+    """
+    Cuenta cuantos titulos de la matriz cumplen:
+      - Calificacion >= umbral_calificacion
+      - Anio de Lanzamiento >= anio_limite
+ 
+    Parametros:
+        matriz (list of lists): (titulo, anio, calificacion, gGenero)
+        umbral_calificacion (float): calificacion minima exigida
+        anio_limite (int): anio minimo exigido
+ 
+    Retorna:
+        int: cantidad de titulos que cumplen AMBOS criterios
+    """
+    contador = 0
+    for fila in matriz:
+        titulo = fila[0]
+        anio = fila[1]
+        calificacion = fila[2]
+        genero = fila[3]
+ 
+        if calificacion >= umbral_calificacion and anio >= anio_limite:
+            contador += 1
+ 
+    return contador
+ 
+ 
+# --------------------------------------------------------
+# Programa principal
+# --------------------------------------------------------
+def main():
+    # Datos iniciales: matriz con al menos 7 titulos
+    videoteca = [
+        ["El Origen del Tiempo",      2019, 8.5, "Ciencia Ficcion"],
+        ["Risas de Verano",           2015, 6.2, "Comedia"],
+        ["Sombras del Pasado",        2022, 9.0, "Drama"],
+        ["Aventura Sin Limites",      2021, 7.8, "Accion"],
+        ["Noche Eterna",              2018, 5.5, "Terror"],
+        ["El Ultimo Vuelo",           2023, 8.9, "Accion"],
+        ["Corazones de Cristal",      2020, 7.0, "Romance"],
+        ["Misterio en la Niebla",     2024, 8.2, "Suspenso"],
+    ]
+ 
+    # Parametros de negocio (criterios configurables)
+    umbral_calificacion = 7.5
+    anio_limite = 2020
+ 
+    # Llamado al modulo
+    total = contar_titulos_populares_recientes(videoteca, umbral_calificacion, anio_limite)
+ 
+    # Salida
+    
+    print("REPORTE DE TITULOS POPULARES Y RECIENTES")
+   
+    print(f"Criterios: Calificacion >= {umbral_calificacion}  y  Anio >= {anio_limite}")
+   
+    print(f"{'Titulo':<25}{'Anio':<8}{'Calificacion':<14}{'Genero'}")
+   
+    for fila in videoteca:
+        marca = "*" if (fila[2] >= umbral_calificacion and fila[1] >= anio_limite) else " "
+        print(f"{fila[0]:<25}{fila[1]:<8}{fila[2]:<14}{fila[3]:<12}{marca}")
+  
+    print(f"TOTAL de titulos que cumplen ambos criterios: {total}")
+   
+ 
+ 
+if __name__ == "__main__":
+    main()
